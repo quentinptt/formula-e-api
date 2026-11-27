@@ -14,7 +14,8 @@ npm run examples       # regenerate the example pages from ../examples
 |---|---|
 | `docs/getting-started/`, `docs/api/`, `docs/release-notes.md` | edit by hand |
 | `docs/examples/` | generated from the notebooks: do not edit |
-| `src/pages/index.js` | home page |
+| `src/pages/index.js` | home page; it shows the charts of `docs/examples/img/` |
+| `src/css/custom.css` | colours, fonts and layout of the whole site |
 | `scripts/` | example converter and version manager |
 
 ## Versions

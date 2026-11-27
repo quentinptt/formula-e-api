@@ -1,20 +1,234 @@
+/*
+ * Theme of the website: warm neutral surfaces, an indigo accent, thin borders,
+ * Sora for headings and JetBrains Mono for code. Fonts are served by the site.
+ */
+
 :root {
-  --ifm-color-primary: #0b62d6;
-  --ifm-color-primary-dark: #0a58c1;
-  --ifm-color-primary-darker: #0953b6;
-  --ifm-color-primary-darkest: #074496;
-  --ifm-color-primary-light: #0c6ceb;
-  --ifm-color-primary-lighter: #1273f3;
-  --ifm-color-primary-lightest: #3a8bf5;
-  --ifm-code-font-size: 95%;
+  --bg: #ffffff;
+  --surface: oklch(98.6% 0.002 75);
+  --surface-raised: oklch(97.2% 0.003 75);
+  --border: oklch(90.5% 0.005 75);
+  --border-strong: oklch(83% 0.008 75);
+  --text: oklch(20.5% 0.015 75);
+  --text-secondary: oklch(47% 0.012 75);
+  --text-tertiary: oklch(56% 0.008 75);
+  --brand: oklch(54% 0.22 272);
+  --brand-strong: oklch(46% 0.19 274);
+  --brand-soft: oklch(95% 0.025 272);
+  --page-glow: oklch(96% 0.025 268);
+
+  --font-display: 'Sora Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --ifm-color-primary: #4c5cf0;
+  --ifm-color-primary-dark: #3347ee;
+  --ifm-color-primary-darker: #253ced;
+  --ifm-color-primary-darkest: #1229cf;
+  --ifm-color-primary-light: #6572f2;
+  --ifm-color-primary-lighter: #717ef3;
+  --ifm-color-primary-lightest: #96a0f6;
+
+  --ifm-background-color: var(--bg);
+  --ifm-background-surface-color: var(--surface);
+  --ifm-font-color-base: var(--text);
+  --ifm-heading-color: var(--text);
+  --ifm-font-family-base: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ifm-font-family-monospace: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ifm-heading-font-family: var(--font-display);
+  --ifm-heading-font-weight: 600;
+  --ifm-font-size-base: 15.5px;
+  --ifm-line-height-base: 1.65;
+  --ifm-code-font-size: 90%;
+  --ifm-global-radius: 8px;
+  --ifm-navbar-height: 4rem;
+  --ifm-navbar-shadow: none;
+  --ifm-toc-border-color: var(--border);
+  --ifm-table-border-color: var(--border);
+  --ifm-color-emphasis-300: var(--border);
 }
 
-[data-theme='dark'] {
-  --ifm-color-primary: #6cabff;
-  --ifm-color-primary-dark: #4c99ff;
-  --ifm-color-primary-darker: #3c90ff;
-  --ifm-color-primary-darkest: #0a73ff;
-  --ifm-color-primary-light: #8cbdff;
-  --ifm-color-primary-lighter: #9cc6ff;
-  --ifm-color-primary-lightest: #cce2ff;
+html[data-theme='dark'] {
+  --bg: oklch(15.2% 0.004 75);
+  --surface: oklch(18.5% 0.005 75);
+  --surface-raised: oklch(22% 0.006 75);
+  --border: oklch(28% 0.006 75);
+  --border-strong: oklch(38% 0.008 75);
+  --text: oklch(93% 0.01 75);
+  --text-secondary: oklch(72% 0.012 75);
+  --text-tertiary: oklch(62% 0.01 75);
+  --brand: oklch(72% 0.155 272);
+  --brand-strong: oklch(80% 0.11 272);
+  --brand-soft: oklch(26% 0.055 272);
+  --page-glow: oklch(22% 0.035 270);
+
+  --ifm-color-primary: #8b9dff;
+  --ifm-color-primary-dark: #6b82ff;
+  --ifm-color-primary-darker: #5b74ff;
+  --ifm-color-primary-darkest: #2b4bff;
+  --ifm-color-primary-light: #abb8ff;
+  --ifm-color-primary-lighter: #bbc6ff;
+  --ifm-color-primary-lightest: #ebeeff;
+}
+
+/* Navigation bar */
+.navbar {
+  background: color-mix(in oklab, var(--bg) 82%, transparent);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: saturate(1.2) blur(10px);
+}
+
+/* A blur on the bar would trap the mobile menu inside it. */
+.navbar.navbar-sidebar--show {
+  backdrop-filter: none;
+}
+
+.navbar-sidebar {
+  background: var(--bg);
+}
+
+.navbar__title {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.navbar__link {
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: var(--text);
+}
+
+.navbar-cta {
+  margin: 0 0.7rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 8px;
+  background: var(--brand);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.navbar-cta:hover {
+  background: var(--brand-strong);
+  color: var(--bg);
+}
+
+@media (max-width: 996px) {
+  .navbar .navbar-cta {
+    display: none;
+  }
+}
+
+.dropdown__menu {
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+/* Sidebar and table of contents */
+.theme-doc-sidebar-container {
+  border-right-color: var(--border) !important;
+}
+
+.menu {
+  font-size: 0.92rem;
+}
+
+.menu__link {
+  color: var(--text-secondary);
+  border-radius: 8px;
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  font-weight: 600;
+}
+
+.table-of-contents__link {
+  color: var(--text-tertiary);
+}
+
+.table-of-contents__link:hover,
+.table-of-contents__link--active {
+  color: var(--brand-strong);
+}
+
+/* Page content */
+.theme-doc-markdown h1,
+.theme-doc-markdown h2,
+.theme-doc-markdown h3 {
+  letter-spacing: -0.02em;
+}
+
+.markdown h1:first-child {
+  --ifm-h1-font-size: 2.1rem;
+}
+
+.markdown > h2 {
+  --ifm-h2-font-size: 1.45rem;
+}
+
+.markdown a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in oklab, var(--brand) 35%, transparent);
+}
+
+.markdown a:hover {
+  text-decoration-color: var(--brand);
+}
+
+.markdown a.hash-link {
+  text-decoration: none;
+}
+
+.markdown img {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+code {
+  border-color: var(--border);
+}
+
+.theme-code-block {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: none !important;
+}
+
+.markdown table th {
+  background: var(--surface-raised);
+  text-align: left;
+}
+
+.markdown table tr {
+  background: transparent;
+}
+
+.theme-admonition {
+  border: 1px solid color-mix(in oklab, var(--ifm-alert-border-color) 35%, transparent);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.pagination-nav__link {
+  border-color: var(--border);
+  border-radius: 10px;
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--brand);
+}
+
+/* Footer */
+.footer.footer--dark {
+  --ifm-footer-background-color: var(--surface);
+  --ifm-footer-color: var(--text-secondary);
+  --ifm-footer-link-color: var(--text-secondary);
+  --ifm-footer-title-color: var(--text);
+  --ifm-footer-link-hover-color: var(--brand-strong);
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
 }

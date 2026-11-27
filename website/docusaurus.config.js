@@ -1,6 +1,9 @@
 // @ts-check
 import fs from 'node:fs';
+import {createRequire} from 'node:module';
 import {themes as prismThemes} from 'prism-react-renderer';
+
+const require = createRequire(import.meta.url);
 
 // Released versions, newest first. Managed with `npm run versions`.
 const released = fs.existsSync('./versions.json')
@@ -47,7 +50,13 @@ const config = {
           },
         },
         blog: false,
-        theme: {customCss: './src/css/custom.css'},
+        theme: {
+          customCss: [
+            '@fontsource-variable/sora',
+            '@fontsource-variable/jetbrains-mono',
+            './src/css/custom.css',
+          ].map((file) => (file.startsWith('.') ? file : require.resolve(file))),
+        },
       }),
     ],
   ],
@@ -65,6 +74,14 @@ const config = {
           {type: 'docSidebar', sidebarId: 'api', label: 'API reference', position: 'left'},
           {type: 'doc', docId: 'release-notes', label: 'Release notes', position: 'left'},
           {type: 'docsVersionDropdown', position: 'right', dropdownActiveClassDisabled: true},
+          {
+            to: '/docs/getting-started/installation',
+            label: 'Get started',
+            position: 'right',
+            className: 'navbar-cta',
+            // Never shown as the active item.
+            activeBaseRegex: '^$',
+          },
         ],
       },
       footer: {
